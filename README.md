@@ -7,8 +7,8 @@ This project is designed to help students stay organized, monitor academic perfo
 ---
 
 ## 📸 Project Preview
-🔗 Live Demo:
-## 📂 /Users/heemadhawala.r/digital heros/screenshots
+🔗 Live Demo: https://student-companion-dashboard.vercel.app/
+
 
 
 ---
