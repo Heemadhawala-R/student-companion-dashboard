@@ -85,15 +85,16 @@ Building this project helped me improve my skills in:
 
 ## 📂 Project Structure
 
+```text id="xt93kl"
 Student-Companion-Dashboard/
-│
 ├── screenshots/
 │   └── project-preview.png
-│
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
+```
+
 
 ---
 
