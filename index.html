@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Companion Dashboard — HEEMADHAWALA R</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-brand">
+    <h1>Student <span>Companion</span> Dashboard</h1>
+  </div>
+  <div class="header-meta">
+    <span class="name">HEEMADHAWALA R</span>
+    <span class="email">heemadhawala.r218@gmail.com</span>
+  </div>
+  <a href="https://digitalheroesco.com" target="_blank" rel="noopener" class="dh-btn">
+    ⚡ Built for Digital Heroes
+  </a>
+</header>
+<nav class="tab-nav" role="tablist" aria-label="Dashboard sections">
+  <button class="tab-btn active" onclick="showTab('attendance', this)" role="tab">
+    <span class="tab-icon">📅</span> Attendance
+  </button>
+  <button class="tab-btn" onclick="showTab('sgpa', this)" role="tab">
+    <span class="tab-icon">📊</span> SGPA
+  </button>
+  <button class="tab-btn" onclick="showTab('cgpa', this)" role="tab">
+    <span class="tab-icon">🎓</span> CGPA
+  </button>
+  <button class="tab-btn" onclick="showTab('pomodoro', this)" role="tab">
+    <span class="tab-icon">⏱️</span> Pomodoro
+  </button>
+  <button class="tab-btn" onclick="showTab('todo', this)" role="tab">
+    <span class="tab-icon">✅</span> To-Do
+  </button>
+</nav>
+<main class="main">
+  <section id="tab-attendance" class="tab-panel active" role="tabpanel">
+    <h2 class="section-title">Attendance Calculator</h2>
+    <p class="section-subtitle">Track how many classes you can miss and still stay safe.</p>
+    <div class="card">
+      <p class="card-title">Class Details</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="att-total">Total Classes Held</label>
+          <input type="number" id="att-total" placeholder="e.g. 80" min="0"/>
+        </div>
+        <div class="form-group">
+          <label for="att-attended">Classes Attended</label>
+          <input type="number" id="att-attended" placeholder="e.g. 65" min="0"/>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label for="att-required">Required Attendance (%)</label>
+        <input type="number" id="att-required" placeholder="e.g. 75" min="0" max="100" value="75"/>
+      </div>
+      <button class="btn btn-primary" onclick="calcAttendance()">Calculate Attendance</button>
+    </div>
+    <div class="result-box" id="att-result">
+      <div class="result-label">Current Attendance</div>
+      <div class="result-value" id="att-pct">—</div>
+      <div class="result-note"  id="att-note"></div>
+    </div>
+  </section>
+  <section id="tab-sgpa" class="tab-panel" role="tabpanel">
+    <h2 class="section-title">SGPA Calculator</h2>
+    <p class="section-subtitle">Calculate your Semester Grade Point Average by subject.</p>
+    <div class="card">
+      <p class="card-title">Subjects</p>
+      <div class="col-headers">
+        <span>Subject Name</span>
+        <span style="width:80px;text-align:center;">Credits</span>
+        <span style="width:80px;text-align:center;">Grade (0–10)</span>
+      </div>
+      <div id="sgpa-rows"></div>
+      <button class="btn-add-row" onclick="addSgpaRow()">+ Add Subject</button>
+      <button class="btn btn-primary" onclick="calcSGPA()">Calculate SGPA</button>
+    </div>
+
+    <div class="result-box" id="sgpa-result">
+      <div class="result-label">SGPA (10-point scale)</div>
+      <div class="result-value" id="sgpa-val">—</div>
+      <div class="result-note"  id="sgpa-pct"></div>
+    </div>
+  </section>
+  <section id="tab-cgpa" class="tab-panel" role="tabpanel">
+    <h2 class="section-title">CGPA Calculator</h2>
+    <p class="section-subtitle">Compute your Cumulative GPA across all semesters.</p>
+    <div class="card">
+      <p class="card-title">Semesters</p>
+      <div class="col-headers" style="grid-template-columns:1fr 1fr auto;">
+        <span>SGPA</span>
+        <span>Credits</span>
+        <span style="width:36px;"></span>
+      </div>
+      <div id="cgpa-rows"></div>
+      <button class="btn-add-row" onclick="addCgpaRow()">+ Add Semester</button>
+      <button class="btn btn-primary" onclick="calcCGPA()">Calculate CGPA</button>
+    </div>
+    <div class="result-box" id="cgpa-result">
+      <div class="result-label">CGPA (10-point scale)</div>
+      <div class="result-value" id="cgpa-val">—</div>
+      <div class="result-note"  id="cgpa-pct"></div>
+    </div>
+  </section>
+  <section id="tab-pomodoro" class="tab-panel" role="tabpanel">
+    <h2 class="section-title">Pomodoro Timer</h2>
+    <p class="section-subtitle">25-minute focus sprints with 5-minute recovery breaks.</p>
+
+    <div class="card">
+      <div class="pomodoro-ring-wrap">
+        <div class="ring-container">
+          <svg class="ring-svg" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-bg"       cx="100" cy="100" r="90"/>
+            <circle class="ring-progress" cx="100" cy="100" r="90" id="pomo-ring"/>
+          </svg>
+          <div class="ring-label">
+            <div class="ring-time" id="pomo-display" aria-live="polite">25:00</div>
+            <div class="ring-mode" id="pomo-mode">Focus Session</div>
+          </div>
+        </div>
+        <div class="pomo-controls">
+          <button class="btn btn-primary" id="pomo-start-btn" onclick="pomoStart()">▶ Start</button>
+          <button class="btn btn-ghost"   onclick="pomoPause()">⏸ Pause</button>
+          <button class="btn btn-ghost"   onclick="pomoReset()">↺ Reset</button>
+        </div>
+        <div class="pomo-stats">
+          <div class="pomo-stat">
+            <div class="pomo-stat-val"   id="pomo-focus-count">0</div>
+            <div class="pomo-stat-label">Focus</div>
+          </div>
+          <div class="pomo-stat">
+            <div class="pomo-stat-val"   id="pomo-break-count">0</div>
+            <div class="pomo-stat-label">Breaks</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <section id="tab-todo" class="tab-panel" role="tabpanel">
+    <h2 class="section-title">To-Do List</h2>
+    <p class="section-subtitle">Tasks are saved locally — they survive a page refresh.</p>
+    <div class="card">
+      <div class="todo-input-row">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="Add a new task…"
+          onkeydown="if(event.key==='Enter') addTodo()"
+          aria-label="New task"
+        />
+        <button class="btn btn-primary" style="width:auto;margin-top:0;" onclick="addTodo()">Add</button>
+      </div>
+      <div class="todo-stats-row">
+        <div class="todo-stat-chip">Pending <strong id="todo-pending">0</strong></div>
+        <div class="todo-stat-chip">Done    <strong id="todo-done">0</strong></div>
+      </div>
+      <div class="todo-list" id="todo-list" aria-live="polite">
+        <div class="todo-empty" id="todo-empty">No tasks yet. Add one above!</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-left">
+    Built by <strong>HEEMADHAWALA R</strong> &nbsp;·&nbsp; heemadhawalar@gmail.com
+  </div>
+  <a href="https://digitalheroesco.com" target="_blank" rel="noopener" class="dh-btn"
+     style="font-size:0.73rem;padding:6px 14px;">
+    ⚡ Built for Digital Heroes
+  </a>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
